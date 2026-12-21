@@ -2,7 +2,19 @@ const submitButton = document.querySelector("#submit-answer");
 const result = document.querySelector("#result");
 
 function checkAnswer(selectedValue) {
-  // Return Correct! or Incorrect.
+  if (selectedValue === "C") {
+    return "Correct!";
+  }
+  return "Incorrect.";
 }
 
-// Attach the click listener, find the checked answer, and update the result.
+submitButton.addEventListener("click", function () {
+  const chosen = document.querySelector('input[name="answer"]:checked');
+
+  if (chosen === null) {
+    result.textContent = "Select an answer.";
+    return;
+  }
+  
+  result.textContent = checkAnswer(chosen.value);
+});

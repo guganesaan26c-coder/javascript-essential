@@ -1,6 +1,7 @@
 const list = document.querySelector("#cart-list");
 const message = document.querySelector("#message");
 const checkoutButton = document.querySelector("#checkout");
+const undoButton = document.querySelector("#undo");
 const nameInput = document.querySelector("#item-name");
 const priceInput = document.querySelector("#item-price");
 const addButton = document.querySelector("#add-item");
@@ -11,6 +12,8 @@ const cart = [
   { name: "bag", price: 30 },
   { name: "pencil", price: 8 },
 ];
+
+let lastRemoved = null;
 
 function showCart(cart) {
   list.replaceChildren();
@@ -87,3 +90,19 @@ priceInput.addEventListener("keydown", function (event) {
     addItem();
   }
 });
+
+checkoutButton.addEventListener("click", showCheckoutMessage);
+
+undoButton.addEventListener("click", function () {
+  if (lastRemoved === null) {
+    message.textContent = "Nothing to undo.";
+    return;
+  }
+
+  cart.splice(lastRemoved.index, 0, lastRemoved.item);
+  showCart(cart);
+  message.textContent = lastRemoved.item.name + " is back.";
+  lastRemoved = null;
+});
+
+showCart(cart);
