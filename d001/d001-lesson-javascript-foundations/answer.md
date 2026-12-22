@@ -1,132 +1,51 @@
 # JavaScript foundations: my answers
 
-## 1. After this code, what value does each name point to? Explain in your own words what each line does.
-
-=price=15
-
-=old price=21
-
-Your explanation of lines 2 and 3 must say why `oldPrice` does not change when `price` changes.
-
-1. let price = 20; – Creates a variable called price and gives it the value 20.
-2. let oldPrice = price; – Copies the current value of price (20) into oldPrice. They
+## 1. After this code, what value does each name point to?
 
 ```js
 let price = 20;
 let oldPrice = price;
 price = price - 5;
 oldPrice = price + 1;
-```
 
+At the end, `price` is `15` and `oldPrice` is `16`.
 
 ## 2. What are the two lines of output? Why is `total` not 41?
 
+The output is
 5
 NaN
 
-```js
-function getFee(subtotal) {
-  if (subtotal < 50) {
-    console.log(5);
-  } else {
-    console.log(0);
-  }
-}
+## 3. What changes when delivery is free for orders greater than 50?
 
-const total = 36 + getFee(36);
-console.log(total);
-```
+Change the condition from subtotal >= 50 to subtotal > 50`. With the new rule, a subtotal of exactly RM50 is no longer eligible for free delivery.
 
+| Function call | Old result | New result | 
 
-## 3. The shop changes its rule to "free delivery for more than 50". What do you change in this function? Which of these calls change their result?
+calculateOrderTotal(10, 5)`  RM50 | RM55 
+calculateOrderTotal(49, 1)`  RM54 | RM54 
+calculateOrderTotal(51, 1)`  RM51 | RM51 
+alculateOrderTotal(25, 2)`  RM50  | RM55 
 
-if (subtotal >= 50)
+The calls that change are calculateOrderTotal(10, 5) and calculateOrderTotal(25, 2)`. Both have a subtotal of exactly RM50.
 
-Function call	Old result	New result
-calculateOrderTotal(10, 5)	RM50	RM55
-calculateOrderTotal(49, 1)	RM54	RM54
-calculateOrderTotal(51, 1)	RM51	RM51
-calculateOrderTotal(25, 2)	RM50	RM55
+## 4. Does moving the guard below the free-delivery check cause a wrong result when the unit price is 0 or more?
 
-The function calculates what a customer pays. `unitPrice` is the price of one item, and
-`quantity` is the number of items. Delivery costs RM5, and it is free when the order is RM50 or
-more. For a quantity of 0 or less, the function returns `null`.
-
-```js
-function calculateOrderTotal(unitPrice, quantity) {
-  if (quantity <= 0) {
-    return null;
-  }
-
-  const subtotal = unitPrice * quantity;
-
-  if (subtotal >= 50) {
-    return subtotal;
-  }
-
-  return subtotal + 5;
-}
-```
-
-The calls: `calculateOrderTotal(10, 5)`, `calculateOrderTotal(49, 1)`,
-`calculateOrderTotal(51, 1)` and `calculateOrderTotal(25, 2)`.
-
-
-## 4. A classmate moves the guard below the free-delivery check. For a unit price of 0 or more, does any call now give a wrong result? Give the call, or explain why no such call exists.
-
-=no,there is no call that gives a wrong result when the unit price is 0 or more.
-
-If the quantity is 0 or less, the subtotal cannot reach RM50 when the unit price is non-negative.
-
-This is the original function. It calculates what a customer pays: delivery costs RM5, and it is
-free when the order is RM50 or more. The first `if` is the guard: it returns `null` for a quantity
-of 0 or less, because that is not an order.
-
-```js
-function calculateOrderTotal(unitPrice, quantity) {
-  if (quantity <= 0) {
-    return null;
-  }
-
-  const subtotal = unitPrice * quantity;
-
-  if (subtotal >= 50) {
-    return subtotal;
-  }
-
-  return subtotal + 5;
-}
-```
-
-This is the classmate's version:
-
-```js
-function calculateOrderTotal(unitPrice, quantity) {
-  const subtotal = unitPrice * quantity;
-
-  if (subtotal >= 50) {
-    return subtotal;
-  }
-
-  if (quantity <= 0) {
-    return null;
-  }
-
-  return subtotal + 5;
-}
-```
-
+No. If the quantity is 0 or less and the unit price is non-negative, the subtotal cannot be RM50 or more. The free-delivery check will not run, and the guard will still return `null`. So no call gives a different result.
 
 ## 5. What happens when you call `calculateOrderTotal(12, 3)` with this version? How do you fix it?
 
-It produces a ReferenceError because subtotal is declared inside the if block and cannot be accessed outside that bloc
+It throws a ReferenceError: subtotal is declared inside the if` block, so it is not available in the code outside that block.
 
+Declare subtotal outside the if` block, after checking the quantity:
 
 ```js
 function calculateOrderTotal(unitPrice, quantity) {
-  if (quantity > 0) {
-    const subtotal = unitPrice * quantity;
+  if (quantity <= 0) {
+    return null;
   }
+
+  const subtotal = unitPrice * quantity;
 
   if (subtotal >= 50) {
     return subtotal;
@@ -136,49 +55,23 @@ function calculateOrderTotal(unitPrice, quantity) {
 }
 ```
 
+With `calculateOrderTotal(12, 3)`, the subtotal is RM36, so the function returns RM41 after adding the RM5 delivery fee.
 
-## 6. The shop changes the delivery fee. Which subtotals must you test, and what fee do you expect for each?
+## 6. Which subtotals should you test when the delivery fee changes?
 
-At RM50:
+Test the values just below and at each threshold:
 
-49: Delivery costs RM5. It is the last subtotal before the fee changes.
+- At RM30: RM29 costs RM8 for delivery RM30 cost RM5.
+- At RM50: RM49 costs RM5 for delivery RM50 has free delivery.
 
-50: Delivery is free. It is the first subtotal with the new fee.
+## 7. Which call gives a wrong result if the member check comes before the guard?
 
-These are the new delivery fees:
+The incorrect call is calculateMemberTotal(12, 0, true). If the member check runs first, the function returns `0 for the subtotal instead of checking the quantity. It should return null, because a quantity of 0 is not a valid order.
 
-- A subtotal below RM30: delivery costs RM8.
-- A subtotal from RM30 to RM49: delivery costs RM5.
-- A subtotal of RM50 or more: delivery is free.
-
-The fee changes at two places: at RM30 and at RM50. Here is the answer for RM30:
-
-- 29: delivery costs RM8. 29 is the last subtotal before the fee changes.
-- 30: delivery costs RM5. 30 is the first subtotal with the new fee.
-
-Write the answer for RM50 in the same way.
-
-
-## 7. A classmate puts the member check before the guard. Which call in the table gives a wrong result? What does it return, and why?
-
-the wrong call is 
-
-calculateMemberTotal(12, 0, true)
-
-In the challenge, you wrote `calculateMemberTotal(unitPrice, quantity, isMember)` with these
-rules:
-
-- Members always get free delivery. Other customers pay RM5 for delivery, and it is free
-  when the order is RM50 or more.
-- For an order of 10 items or more, each item costs RM1 less.
-- The limit for free delivery (RM50) applies to the subtotal after that discount.
-- A quantity of 0 or less is not an order, also for a member. The function returns `null`.
-
-The guard is the check that returns `null` for a quantity of 0 or less. The member check is the
-check that returns the subtotal, with no delivery, when `isMember` is `true`.
+For comparison, the calls in the table should return:
 
 | Call | Result |
-| --- | --- |
+
 | `calculateMemberTotal(12, 3, false)` | 41 |
 | `calculateMemberTotal(12, 3, true)` | 36 |
 | `calculateMemberTotal(12, 0, true)` | `null` |

@@ -8,3 +8,6 @@ count = count + 1	Increases count by one
 return	Sends the result back
 NaN	Not a Number
 undefined	A value that has not been defined
+
+
+node --watch script.js
