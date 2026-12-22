@@ -24,7 +24,7 @@ submitButton.addEventListener("click", function () {
 });
 ```
 
-With no answer selected, `querySelector` returns `null`. Reading `chosen.value` throws a TypeError, so the result is not updated. Check whether `chosen === null` first; if it is, show `Select an answer.` and return before reading `chosen.value`.
+With no choice, `chosen` is `null`, so `chosen.value` causes a `TypeError`. Check for `null` first and show `Select an answer.`.
 
 ## 4. A classmate counts the tries with the code below. The user chooses Earth and clicks Submit, then chooses Venus and clicks Submit. What does the result paragraph show after each click? Why? What do they change?
 
@@ -40,6 +40,5 @@ submitButton.addEventListener("click", function () {
   result.textContent = checkAnswer(chosen.value) + " Tries: " + tries;
 });
 ```
-
-After both clicks, the result is `Incorrect. Tries: 1`. `tries` is initialized to `0` each time the click listener runs, so it becomes `1` on every click. Declare `tries` outside the listener so its value persists between clicks. Then the results will be `Incorrect. Tries: 1` and `Incorrect. Tries: 2`.
+Both clicks show Incorrect. Tries: 1 because tries resets each time. Declare it outside the listener; then the second click all so shows `Incorrect. Tries: 2.
 

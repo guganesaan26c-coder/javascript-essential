@@ -35,7 +35,7 @@ clearButton.addEventListener("click", function () {
 });
 ```
 
-After Clear, the visible list is empty and the message is `List cleared.`, but `items` still contains `rice` and `tea`. When `milk` is added, `renderItems()` uses that unchanged array, so the list shows `rice`, `tea`, and `milk`. Clear the array with `items.splice(0, items.length)` and call `renderItems()` before setting the message.
+Clear removes the visible lines but leaves items unchanged, so adding milk shows rice, tea, and milk again. Clear items too, then render the list.
 
 ## 4. A classmate's `renderItems()` is below. The user adds `rice`, then `tea`, then `milk`. How many lines does the list show after the third Add? Why? What do they change?
 
@@ -48,8 +48,6 @@ function renderItems() {
   });
 }
 ```
-
-The list shows six lines after the third Add. Each call appends every item in `items` without first removing the lines already on the page: one line after adding `rice`, two more after adding `tea`, and three more after adding `milk`. Call `shoppingList.replaceChildren()` at the start of `renderItems()` so it clears the old lines before rebuilding the list.
 
 
 
