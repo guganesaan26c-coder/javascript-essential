@@ -1,22 +1,21 @@
 # Array operations: my answers
 
-## 1. In the required sequence, before the extra rules: does each method change `favoriteFoods`? What does it return? What does the array have after it?
+## 1. Complete the table for each method of the required sequence, before the extra rules.
 
 | Method | Changes favoriteFoods? | Returns | Array after |
-| --- | -| --- | --- |
-| push |   yes   |                |New array length         |        
-| pop |    yes|                   |Removed last item         |
-| shift |  yes   |                |Removed first item         |
-| unshift| yes   |                |New array length         |         |
-| slice   |yes   |                |Array of removed items         |
+| --- | --- | --- | --- |
+| push("laksa")` | Yes | New length: `6` | `["pizza", "sushi", "nasi lemak", "roti canai", "ice cream", "laksa"]`
+| pop()` | Yes | Removed item: laksa"` | pizza", "sushi", "nasi lemak", "roti canai", "ice cream"]` |
+| shift()` | Yes | Removed item: pizza"` | ushi", "nasi lemak", "roti canai", "ice cream"]` |
+| unshift("cendol")` | Yes | New length: 5` | cendol", "sushi", "nasi lemak", "roti canai", "ice cream"]` |
+| splice(1, 1)` | Yes | Removed array:  sushi"]` | [cendol", "nasi lemak", "roti canai", "ice cream"]` |
+| slice(0, 3)` | No | New array: cendol", "nasi lemak", "roti canai"]` |cendol", "nasi lemak", "roti canai", "ice cream"]` |
 
 ## 2. What was the output of the lines in "Extra rules"?
-The "Extra rules" code snippet is missing from your message. Paste those lines of code here, and I will give you the exact output!
 
-## 3. A classmate wants the first two foods in a new array, and wants to keep `foods` as it is. What are the two lines of output? What went wrong, and which method must they use?
+The provided script.js has no “Extra rules” calls, so their output isn’t shown.
 
-[ 'pizza', 'sushi' ]
-[ 'laksa', 'cendol' ]
+## 3. A classmate wants the first two foods in a new array, and wants to keep foods as it is.
 
 ```js
 const foods = ["pizza", "sushi", "laksa", "cendol"];
@@ -25,14 +24,34 @@ console.log(firstTwo);
 console.log(foods);
 ```
 
+(a) State the two lines of output.
 
-## 4. What happens on each line of this code? Why does the `push()` work, but line 4 does not?
+```text
+["pizza", "sushi"]
+["laksa", "cendol"]
+```
 
-• Line 1 (const foods = ["pizza", "sushi"];): Declares a constant variable foods and points it to a new array in memory containing two strings.
-• Line 2 (foods.push("laksa");): Adds "laksa" to the end of that existing array.
-• Line 3 (console.log(foods);): Logs [ 'pizza', 'sushi', 'laksa' ].
-• Line 4 (foods = ["cendol"];): Throws a TypeError: Assignment to constant variable.
-• Line 5 (console.log(foods);): Never runs because the script crashes at line 4
+(b) Explain what went wrong.
+
+splice removes the first two foods from foods, changing the original array.
+
+(c) Identify the method that the classmate must use.
+
+Use `slice
+
+(d) Write the corrected code with that method, and state what the corrected code prints.
+
+i don't know sir
+
+It prints:
+
+```text
+["pizza", "sushi"]
+["pizza", "sushi", "laksa", "cendol"]
+```
+
+## 4. In this code, the push works, but line 4 does not.
+
 ```js
 const foods = ["pizza", "sushi"];
 foods.push("laksa");
@@ -40,3 +59,7 @@ console.log(foods);
 foods = ["cendol"];
 console.log(foods);
 ```
+
+(a) Describe what happens on each line.
+
+push adds laksa" and the first console.log prints the updated array. Then assigning a new array to food throws a TypeError, so the last console.log()` does not run.

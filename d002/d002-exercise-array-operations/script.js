@@ -49,3 +49,5 @@ printItems(favoriteFoods);
 console.log(favoriteFoods);
 console.log(selectedFoods);
 
+favoriteFoods = ["cendol", "nasi lemak", "roti canai", "ice cream"];
+selectedFoods = ["cendol", "nasi lemak", "roti canai"];
